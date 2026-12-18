@@ -36,11 +36,6 @@ const DIVERGENCES: Record<string, { tonal: string; reason: string }> = {
   maj13: { tonal: '0,2,4,7,9,11', reason: 'As for 13: our 11th is omittable.' },
   m13: { tonal: '0,2,3,7,9,10', reason: 'As for 13: our 11th is omittable.' },
   '13b9': { tonal: '0,1,4,7,9,10', reason: 'As for 13: our 11th is omittable.' },
-  '7b5b9': {
-    tonal: '0,1,4,6,7,10',
-    reason: 'tonal reads b5 as an added #11 and keeps the natural 5th; we read it as a lowered 5th, as for 7b5.',
-  },
-  '7b5#9': { tonal: '0,3,4,6,7,10', reason: 'As for 7b5b9.' },
   '7alt': {
     tonal: '0,3,4,8,10',
     reason: 'tonal fixes one set of alterations (#5, #9). The cited source allows any of b5, #5, b9, #9 (at least one).',
