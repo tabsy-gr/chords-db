@@ -45,14 +45,10 @@ database is documented:
 npm install @tabsy-gr/chords-db
 ```
 
-The package is published to GitHub Packages on every change to `master`,
-which requires a GitHub token with `read:packages` even for public packages.
-Add to your `.npmrc`:
-
-```
-@tabsy-gr:registry=https://npm.pkg.github.com
-``` It will also be published to
-npmjs.com once it is stable.
+The package is published to [npmjs.com](https://www.npmjs.com/package/@tabsy-gr/chords-db)
+from this repository's CI on every change to `master`, with
+[provenance](https://docs.npmjs.com/generating-provenance-statements), so each
+version links back to the commit and workflow run that built it.
 
 ## Usage
 

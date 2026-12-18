@@ -1,6 +1,6 @@
 {
   "name": "@tabsy-gr/chords-db",
-  "version": "0.10.3",
+  "version": "0.11.0",
   "description": "A validated database of string-instrument and piano chord voicings. Hard fork of tombatossals/chords-db.",
   "license": "MIT",
   "author": "Tabsy",
@@ -68,8 +68,9 @@
     "vitest": "^5.0.4"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "public"
+    "registry": "https://registry.npmjs.org",
+    "access": "public",
+    "provenance": true
   },
   "repository": {
     "type": "git",
