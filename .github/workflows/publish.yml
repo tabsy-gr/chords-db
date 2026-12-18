@@ -8,10 +8,9 @@ name: Publish
 # No recursion: the version commit is pushed with GITHUB_TOKEN, which does not
 # trigger workflows, and carries [skip ci] as well.
 #
-# Auth: npm trusted publishing (OIDC, via id-token: write), which also attaches
-# provenance. NPM_TOKEN is only a fallback for bootstrapping a first publish
-# before the trusted publisher is configured on npmjs.com; once it is, delete
-# the secret and the token.
+# Auth: npm trusted publishing (OIDC, via id-token: write), configured on
+# npmjs.com for this repo and workflow. No token is stored; provenance is
+# attached automatically.
 on:
   workflow_dispatch:
   push:
@@ -82,5 +81,3 @@ jobs:
 
       - name: Publish to npm
         run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
