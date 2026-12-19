@@ -1,0 +1,11 @@
+# Generated release notes (used by .github/workflows/publish.yml for the
+# GitHub release and CHANGELOG.md): one line per merged PR with its author.
+changelog:
+  exclude:
+    labels:
+      - skip-changelog
+    authors:
+      - dependabot
+      - dependabot[bot]
+      - github-actions
+      - github-actions[bot]

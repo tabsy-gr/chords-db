@@ -5,11 +5,11 @@ of the original [tombatossals/chords-db](https://github.com/tombatossals/chords-
 For a full comparison with the original, see
 [MIGRATING-FROM-CHORDS-DB.md](./MIGRATING-FROM-CHORDS-DB.md).
 
-From 0.11.2 on, new entries are written by
-[Changesets](https://changesets.dev) from the changesets in each pull request,
-with a link to the pull request and its author. The same notes are published
-as a [GitHub release](https://github.com/tabsy-gr/chords-db/releases). See
-[CONTRIBUTING.md](./CONTRIBUTING.md#changesets).
+From 0.11.2 on, each release's entry is generated when it's published, from
+the pull requests merged since the previous one, with each PR's author and a
+list of contributors. The same notes are on the
+[GitHub releases page](https://github.com/tabsy-gr/chords-db/releases). See
+[CONTRIBUTING.md](./CONTRIBUTING.md#changelog-and-credit).
 
 ## 0.11.1
 

@@ -43,12 +43,11 @@ Tabsy.
 - Docs (`README.md`, `VERIFIERS.md`) are part of a data PR:
   changes to the data format or additions to the library must update them in
   the same PR.
-- `CHANGELOG.md` is written at release time from changesets; PRs don't edit
-  it. A PR that changes the published package (`data/`, `lib/`, `schema/`,
-  `src/`, `package.json`) should add a changeset in `.changeset/`
-  (`npx changeset`) with the right bump: `patch` for voicing additions and
-  fixes, `minor` for new instruments, APIs or breaking changes. Point out a
-  missing or wrongly sized one. See `CONTRIBUTING.md`.
+- `CHANGELOG.md` is generated at release time from merged PR titles; PRs
+  don't edit it. The PR title is the changelog line, so flag a title that
+  doesn't say what changed for users. A PR that adds an instrument, an API
+  or a breaking change needs the `release:minor` label. See
+  `CONTRIBUTING.md`.
 
 ## Housekeeping
 

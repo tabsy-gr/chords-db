@@ -21,7 +21,7 @@ first so we can agree on the shape before you do the work.
 
 ## Setup
 
-You need Node.js 22.11 or later (CI uses 24 and 26).
+You need Node.js 22 or later (CI uses 24 and 26).
 
     npm ci
     npm run build
@@ -58,77 +58,50 @@ to date.
 
 - Use [Conventional Commits](https://www.conventionalcommits.org/) for commit
   titles: `feat(data): …`, `fix: …`, `docs: …`, `chore(deps): …`.
-- Add a changeset if the change affects the published package (see below).
+- Write the PR title for the changelog (see below).
 - Every PR is reviewed by a maintainer. The review process is in
   [docs/copilot-code-review.md](./docs/copilot-code-review.md).
 
-## Changesets
+## Changelog and credit
 
-Releases and the changelog are managed with
-[Changesets](https://changesets.dev). A changeset is a small Markdown file in
-`.changeset/` that says what your PR changes for people who use the package,
-and how big the change is.
+You don't write changelog entries. Each release's notes are generated from
+the pull requests merged since the previous release: one line per PR, with
+its title, its author and a link, a **Contributors** line, and a **New
+Contributors** section for first-time contributors. The same notes go into
+`CHANGELOG.md` (which ships in the npm package) and the
+[GitHub release](https://github.com/tabsy-gr/chords-db/releases).
 
-### When you need one
+So **the PR title is your changelog line.** Write it for someone who uses the
+package, in Conventional Commits form:
 
-Add a changeset when your PR changes what ships to npm: anything in `data/`,
-`lib/`, `schema/` or `src/`, or the package's dependencies and exports.
+- `feat(data): add two Ab major guitar voicings`
+- `fix(data): correct the fingering of guitar/C/major/3`
+- `feat: add the mandolin (G D A E)`
 
-You don't need one for docs, tests, CI or scripts that aren't published. A
-bot comments on every PR to say whether it has a changeset; a maintainer can
-add one for you from that comment.
-
-### How to add one
-
-    npx changeset
-
-Pick the bump type and write one or two sentences for the changelog. Commit
-the file it creates with your PR.
-
-While the package is below 1.0:
-
-| Bump | Use it for | Example |
-| --- | --- | --- |
-| `patch` | New or corrected voicings, data fixes, bug fixes | "Adds two Ab major guitar voicings: x-11-10-8-9-x and x-11-13-13-13-x." |
-| `minor` | A new instrument, tuning, scale family or API, and any breaking change | "Adds the mandolin (G D A E)." |
-| `major` | Reserved for 1.0 | |
-
-Write the summary for someone reading the changelog, not the code: what
-changed and what they need to do, if anything.
-
-### Credit
-
-The changelog line and the GitHub release credit the PR's author
-automatically ("Thanks @you!"). If someone else should be credited too, for
-example the person who reported a wrong voicing, list them in the changeset:
-
-    ---
-    "@tabsy-gr/chords-db": patch
-    _:
-      author: [your-login, reporter-login]
-    ---
-
-    Corrects the fingering of guitar/C/major/3.
-
-Co-authors of a commit can also use a `Co-authored-by:` trailer.
+If someone else should be credited too, such as the person who reported a
+wrong voicing, add a `Co-authored-by:` trailer or mention them in the PR.
 [AUTHORS](./AUTHORS) lists everyone who has ever contributed a commit
 (`npm run authors`).
 
 ## Releases
 
-Maintainers release; contributors don't need to do anything after their PR
-is merged.
+Contributors don't need to do anything after their PR is merged. Every merge
+to `master` that changes the package (`data/`, `lib/`, `schema/`, `src/` or
+the package files) is released straight away: CI bumps the version, writes
+the notes into `CHANGELOG.md`, publishes to npm with provenance, tags
+`v<version>` and creates the GitHub release.
 
-1. When a PR with a changeset is merged, a bot opens (or updates) a
-   "chore(release): version package" PR. It bumps the version and adds the
-   new section to `CHANGELOG.md`, built from all pending changesets.
-2. When a maintainer merges that PR, CI builds, tests and publishes the
-   package to npm with provenance, tags `v<version>`, and creates a
-   [GitHub release](https://github.com/tabsy-gr/chords-db/releases) with the
-   same notes.
+Maintainers pick the size of the bump with a label on the PR before merging:
 
-The changelog ships in the npm package (`CHANGELOG.md`) and is linked from
-the README.
+| Label | Bump | Use it for |
+| --- | --- | --- |
+| (none) | patch | New or corrected voicings, data fixes, bug fixes |
+| `release:minor` | minor | A new instrument, tuning, scale family or API, and any breaking change while below 1.0 |
+| `release:major` | major | Reserved for 1.0 |
+| `skip-changelog` | | Leaves the PR out of the notes (for example a revert) |
+
+Docs, tests and CI changes don't trigger a release on their own; they're
+listed in the next one.
 
 ## License
 
