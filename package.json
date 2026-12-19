@@ -14,7 +14,8 @@
   "files": [
     "dist",
     "lib",
-    "schema"
+    "schema",
+    "CHANGELOG.md"
   ],
   "exports": {
     ".": {
@@ -54,9 +55,12 @@
     "upstream-diff": "tsx scripts/upstream-diff.ts",
     "generate:piano": "tsx scripts/generate-piano.ts",
     "generate:ukulele-d": "tsx scripts/generate-ukulele-d.ts",
-    "verify": "tsx scripts/verify.ts"
+    "verify": "tsx scripts/verify.ts",
+    "changeset": "changeset"
   },
   "devDependencies": {
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.2.0",
     "@types/node": "^26.6.12",
     "@typescript/native": "npm:typescript@^7.1.2",
     "ajv": "^8.20.0",

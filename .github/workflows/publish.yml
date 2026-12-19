@@ -1,53 +1,103 @@
 name: Publish
 
-# Publishes @tabsy-gr/chords-db to npmjs.com on every push to master that
-# touches the package. If package.json holds a version that isn't published
-# yet (set by hand for a minor or major release), that version is published as
-# is; otherwise CI bumps the patch version, commits it back and tags it.
+# Releases @tabsy-gr/chords-db with Changesets (https://changesets.dev).
 #
-# No recursion: the version commit is pushed with GITHUB_TOKEN, which does not
-# trigger workflows, and carries [skip ci] as well.
+# On every push to master, select-mode looks at .changeset/:
+# - "version": unreleased changesets exist. The version job opens or updates
+#   the "Version Packages" pull request, which bumps package.json and writes
+#   the new CHANGELOG.md section (with a "Thanks @author!" per entry).
+# - "publish": the Version Packages PR was just merged, so package.json holds
+#   a version that isn't on npm yet. pack builds, tests and packs the tarball;
+#   publish pushes it to npm, tags v<version> and creates the GitHub release
+#   with the same notes as CHANGELOG.md.
+# - "none": nothing to release.
 #
-# Auth: npm trusted publishing (OIDC, via id-token: write), configured on
-# npmjs.com for this repo and workflow. No token is stored; provenance is
-# attached automatically.
+# Auth: npm trusted publishing (OIDC). npmjs.com trusts this repo and this
+# workflow file name, so keep the file name. Only the publish job gets
+# id-token: write. Provenance is attached automatically.
+#
+# Repo setting needed once: Settings > Actions > General > "Allow GitHub
+# Actions to create and approve pull requests", for the version job.
 on:
   workflow_dispatch:
   push:
     branches: [master]
-    paths:
-      - "data/**"
-      - "lib/**"
-      - "schema/**"
-      - "src/**"
-      - "package.json"
-      - "package-lock.json"
-      - "tsup.config.ts"
 
-permissions:
-  contents: write # push the version commit + tag
-  id-token: write # npm trusted publishing + provenance
+permissions: {}
 
 concurrency:
-  group: publish-chords-db
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  publish:
+  select-mode:
     runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.select-mode.outputs.mode }}
+      publish-plan-artifact-id: ${{ steps.select-mode.outputs.publish-plan-artifact-id }}
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          persist-credentials: false
 
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-          cache: npm
-          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
 
-      # Trusted publishing needs npm >= 11.5.1.
-      - run: npm install -g npm@^11.5.1
+      - run: npm ci
+
+      - name: Select Changesets mode
+        id: select-mode
+        uses: changesets/action/select-mode@v2
+
+  version:
+    if: needs.select-mode.outputs.mode == 'version'
+    needs: select-mode
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # commit the version bump
+      pull-requests: write # open the Version Packages PR
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - run: npm ci
+
+      - name: Open or update the Version Packages PR
+        uses: changesets/action/version@v2
+        with:
+          commit-message: "chore(release): version package"
+          pr-title: "chore(release): version package"
+        env:
+          # @changesets/changelog-github looks up each changeset's PR and author.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  pack:
+    if: needs.select-mode.outputs.mode == 'publish'
+    needs: select-mode
+    runs-on: ubuntu-latest
+    outputs:
+      pack-dir-artifact-id: ${{ steps.pack.outputs.pack-dir-artifact-id }}
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
 
       - run: npm ci
 
@@ -60,24 +110,35 @@ jobs:
       - name: Test (includes the validation gate)
         run: npm run test:run
 
-      - name: Configure git author
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Pack
+        id: pack
+        uses: changesets/action/pack@v2
+        with:
+          publish-plan-artifact-id: ${{ needs.select-mode.outputs.publish-plan-artifact-id }}
 
-      - name: Bump the patch version unless this version is unpublished
-        run: |
-          VERSION="$(node -p "require('./package.json').version")"
-          if npm view "@tabsy-gr/chords-db@${VERSION}" version >/dev/null 2>&1; then
-            npm version patch -m "chore(release): %s [skip ci]"
-          elif ! git rev-parse -q --verify "refs/tags/v${VERSION}" >/dev/null; then
-            # The tag can already exist when a previous run pushed it and then
-            # failed to publish.
-            git tag -a "v${VERSION}" -m "v${VERSION}" # annotated, so --follow-tags pushes it
-          fi
+  publish:
+    needs: pack
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the v<version> tag and create the GitHub release
+      id-token: write # npm trusted publishing + provenance
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
-      - name: Push version commit + tag
-        run: git push origin HEAD:refs/heads/master --follow-tags
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+          registry-url: https://registry.npmjs.org
 
-      - name: Publish to npm
-        run: npm publish
+      # Trusted publishing needs npm >= 11.5.1.
+      - run: npm install -g npm@^11.5.1
+
+      - run: npm ci
+
+      - name: Publish to npm, tag, and create the GitHub release
+        uses: changesets/action/publish@v2
+        with:
+          pack-dir-artifact-id: ${{ needs.pack.outputs.pack-dir-artifact-id }}

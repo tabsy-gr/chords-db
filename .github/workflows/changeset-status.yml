@@ -1,0 +1,41 @@
+name: Changeset status
+
+# Comments on each pull request whether it carries a changeset, with a link
+# that lets a maintainer add one in the browser. It never fails the PR: docs,
+# tests and tooling changes don't need one.
+#
+# pull_request_target so it can comment on PRs from forks. It only checks
+# out and reads the PR; it never runs the PR's code.
+on:
+  pull_request_target:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+
+jobs:
+  pr-status:
+    # The Version Packages PR never has changesets.
+    if: ${{ !startsWith(github.head_ref, 'changeset-release/') }}
+    runs-on: ubuntu-slim
+    permissions:
+      contents: read
+    outputs:
+      comment-body: ${{ steps.pr-status.outputs.comment-body }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Generate PR status
+        id: pr-status
+        uses: changesets/action/pr-status@v2
+
+  pr-comment:
+    needs: pr-status
+    runs-on: ubuntu-slim
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: changesets/action/pr-comment@v2
+        with:
+          body: ${{ needs.pr-status.outputs.comment-body }}
