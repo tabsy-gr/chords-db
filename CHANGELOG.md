@@ -11,6 +11,17 @@ list of contributors. The same notes are on the
 [GitHub releases page](https://github.com/tabsy-gr/chords-db/releases). See
 [CONTRIBUTING.md](./CONTRIBUTING.md#changelog-and-credit).
 
+## 0.11.2 (2026-12-19)
+
+<!-- Release notes generated using configuration in .github/release.yml at 17a0f14b151255d6cce97a41b542be73dd01073b -->
+
+### What's Changed
+* CONTRIBUTING.md, plus automatic changelog, GitHub release and contributors on every publish by @geoioannid in https://github.com/tabsy-gr/chords-db/pull/35
+
+**Contributors:** @geoioannid
+
+**Full Changelog**: https://github.com/tabsy-gr/chords-db/compare/v0.11.1...v0.11.2
+
 ## 0.11.1
 
 ### Changed
