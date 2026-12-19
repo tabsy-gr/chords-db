@@ -11,6 +11,20 @@ list of contributors. The same notes are on the
 [GitHub releases page](https://github.com/tabsy-gr/chords-db/releases). See
 [CONTRIBUTING.md](./CONTRIBUTING.md#changelog-and-credit).
 
+## 0.11.3 (2026-12-19)
+
+<!-- Release notes generated using configuration in .github/release.yml at 3b9446f23e3ec64564a8a35dce8505eed6adce68 -->
+
+### What's Changed
+* feat(data): add Ab major guitar voicings x-11-10-8-9-x and x-11-13-13-13-x by @phoenix1of1 in https://github.com/tabsy-gr/chords-db/pull/29
+
+### New Contributors
+* @phoenix1of1 made their first contribution in https://github.com/tabsy-gr/chords-db/pull/29
+
+**Contributors:** @phoenix1of1
+
+**Full Changelog**: https://github.com/tabsy-gr/chords-db/compare/v0.11.2...v0.11.3
+
 ## 0.11.2 (2026-12-19)
 
 <!-- Release notes generated using configuration in .github/release.yml at 17a0f14b151255d6cce97a41b542be73dd01073b -->
