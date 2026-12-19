@@ -1,0 +1,4 @@
+# Store every text file with LF line endings, whatever the contributor's OS
+# or editor settings. Git converts CRLF to LF on commit and checks files out
+# with LF too, so diffs never show whole files as changed.
+* text=auto eol=lf
