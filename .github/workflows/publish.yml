@@ -1,12 +1,16 @@
 name: Publish
 
-# Publishes @tabsy-gr/chords-db to GitHub Packages on every push to master that
+# Publishes @tabsy-gr/chords-db to npmjs.com on every push to master that
 # touches the package. If package.json holds a version that isn't published
 # yet (set by hand for a minor or major release), that version is published as
 # is; otherwise CI bumps the patch version, commits it back and tags it.
 #
 # No recursion: the version commit is pushed with GITHUB_TOKEN, which does not
 # trigger workflows, and carries [skip ci] as well.
+#
+# Auth: npm trusted publishing (OIDC, via id-token: write), configured on
+# npmjs.com for this repo and workflow. No token is stored; provenance is
+# attached automatically.
 on:
   workflow_dispatch:
   push:
@@ -22,7 +26,7 @@ on:
 
 permissions:
   contents: write # push the version commit + tag
-  packages: write # publish to GitHub Packages
+  id-token: write # npm trusted publishing + provenance
 
 concurrency:
   group: publish-chords-db
@@ -40,8 +44,10 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          registry-url: https://npm.pkg.github.com
-          scope: "@tabsy-gr"
+          registry-url: https://registry.npmjs.org
+
+      # Trusted publishing needs npm >= 11.5.1.
+      - run: npm install -g npm@^11.5.1
 
       - run: npm ci
 
@@ -60,20 +66,18 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Bump the patch version unless this version is unpublished
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           VERSION="$(node -p "require('./package.json').version")"
           if npm view "@tabsy-gr/chords-db@${VERSION}" version >/dev/null 2>&1; then
             npm version patch -m "chore(release): %s [skip ci]"
-          else
-            git tag "v${VERSION}"
+          elif ! git rev-parse -q --verify "refs/tags/v${VERSION}" >/dev/null; then
+            # The tag can already exist when a previous run pushed it and then
+            # failed to publish.
+            git tag -a "v${VERSION}" -m "v${VERSION}" # annotated, so --follow-tags pushes it
           fi
 
       - name: Push version commit + tag
         run: git push origin HEAD:refs/heads/master --follow-tags
 
-      - name: Publish to GitHub Packages
+      - name: Publish to npm
         run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

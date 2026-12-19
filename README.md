@@ -1,8 +1,5 @@
 # chords-db
 
-> **Pre-release.** This fork is under active development and nothing here is
-> stable yet; see the [Roadmap](#roadmap).
-
 A database of chord voicings for string instruments and piano, where every
 voicing is checked for correctness. It also publishes a library of scales
 (the Greek dromoi, the major/minor family, the church modes, pentatonics and
@@ -45,14 +42,10 @@ database is documented:
 npm install @tabsy-gr/chords-db
 ```
 
-The package is published to GitHub Packages on every change to `master`,
-which requires a GitHub token with `read:packages` even for public packages.
-Add to your `.npmrc`:
-
-```
-@tabsy-gr:registry=https://npm.pkg.github.com
-``` It will also be published to
-npmjs.com once it is stable.
+The package is published to [npmjs.com](https://www.npmjs.com/package/@tabsy-gr/chords-db)
+from this repository's CI on every change to `master`, with
+[provenance](https://docs.npmjs.com/generating-provenance-statements), so each
+version links back to the commit and workflow run that built it.
 
 ## Usage
 
@@ -373,25 +366,18 @@ repository conventions it checks are in
 
 ## Roadmap
 
-1. ~~A new data format: JSON files checked against a JSON Schema, plain number
-   arrays instead of hex strings, and a stable ID and source for every voicing.~~
-   Done.
-2. ~~A validator that checks every voicing's notes against the chord's
-   intervals and that its fingering can actually be played.~~ Done; see
-   [Validation](#validation).
-3. ~~Fixes for the incorrect voicings reported against the original database.~~
-   Done; see [UPSTREAM-DIFF.md](./UPSTREAM-DIFF.md).
-4. ~~Chord-symbol aliases and a reference parser (`C°7`, `Cø`, `CΔ7`, …).~~
-   Done; see [Chord symbols](#chord-symbols).
-5. ~~Greek bouzouki: tetrachordo (C F A D) and trichordo (D A D).~~ Added;
-   the voicings are being signed off by the verifiers in
-   [VERIFIERS.md](./VERIFIERS.md).
-6. Scale library (`data/scales.json`). Added; see [Scales](#scales). The
-   low-confidence dromoi (`kiourdi`, `sabah`, `houzam`, `segkiah`) are open
-   to correction: the sources disagree, and the books that would settle them
-   (Signell, *Makam: Modal Practice in Turkish Art Music*; Mavroeidis, *Οι
-   μουσικοί τρόποι στην Ανατολική Μεσόγειο*; Voúlgaris & Vandarákis, 2007)
-   are not available online. Corrections welcome with a source.
+The data format, the validator, the upstream fixes, chord-symbol parsing,
+the Greek bouzouki tunings and the scale library are all in place, and the
+package runs in production at [Tabsy](https://tabsy.gr). Next up:
+
+- **Bouzouki sign-off.** The tetrachordo (C F A D) and trichordo (D A D)
+  voicings are being signed off by the verifiers in
+  [VERIFIERS.md](./VERIFIERS.md).
+- **Low-confidence dromoi.** `kiourdi`, `sabah`, `houzam` and `segkiah` are
+  open to correction: the sources disagree, and the books that would settle
+  them (Signell, *Makam: Modal Practice in Turkish Art Music*; Mavroeidis,
+  *Οι μουσικοί τρόποι στην Ανατολική Μεσόγειο*; Voúlgaris & Vandarákis,
+  2007) are not available online. Corrections welcome with a source.
 
 ## Credits
 

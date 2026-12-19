@@ -14,7 +14,7 @@ grows with each release.
 | | tombatossals/chords-db | This fork |
 | --- | --- | --- |
 | Package name | `@tombatossals/chords-db` | `@tabsy-gr/chords-db` |
-| Registry | npmjs.com | GitHub Packages (npmjs.com once stable) |
+| Registry | npmjs.com | npmjs.com (GitHub Packages up to 0.10.x) |
 | Data | `lib/guitar.json`, `lib/ukulele.json`, `lib/piano.json`, `lib/instruments.json` | `@tabsy-gr/chords-db/guitar`, `/ukulele`, `/piano`, `/instruments` |
 | Helpers | none published (`main: index.js` did not exist) | ES module and CommonJS entry point with TypeScript types |
 | JSON Schemas | none | `@tabsy-gr/chords-db/schema/*` |

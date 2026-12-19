@@ -18,6 +18,9 @@ For a full comparison with the original, see
   `docs/scales-research.md`.
 
 ### Changed
+* Published to npmjs.com from 0.11.0, with provenance, instead of GitHub
+  Packages. `npm install @tabsy-gr/chords-db` works with no token or
+  `.npmrc` setup. Versions up to 0.10.3 stay on GitHub Packages only.
 * All bouzouki voicings, tetrachordo (1,367) and trichordo (445), are signed
   off as verified by `geoioannid`. Each one passes the validator and a
   separate check of its notes against the chord formulas.
