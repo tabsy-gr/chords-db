@@ -5,7 +5,30 @@ of the original [tombatossals/chords-db](https://github.com/tombatossals/chords-
 For a full comparison with the original, see
 [MIGRATING-FROM-CHORDS-DB.md](./MIGRATING-FROM-CHORDS-DB.md).
 
-## Unreleased
+From 0.11.2 on, each release's entry is generated when it's published, from
+the pull requests merged since the previous one, with each PR's author and a
+list of contributors. The same notes are on the
+[GitHub releases page](https://github.com/tabsy-gr/chords-db/releases). See
+[CONTRIBUTING.md](./CONTRIBUTING.md#changelog-and-credit).
+
+## 0.11.1
+
+### Changed
+* The README no longer describes the package as pre-release.
+
+## 0.11.0
+
+### Changed
+* Published to npmjs.com from 0.11.0, with provenance, instead of GitHub
+  Packages. `npm install @tabsy-gr/chords-db` works with no token or
+  `.npmrc` setup. Versions up to 0.10.4 stay on GitHub Packages only.
+
+## 0.10.1 – 0.10.4
+
+Toolchain and dev dependency updates only (native TypeScript 7 typecheck,
+Vitest 5, Node 24 actions). The published data and API are unchanged.
+
+## 0.10.0
 
 ### Added
 * Scale library: `data/scales.json` with 27 scales — the Greek dromoi, the
@@ -18,9 +41,6 @@ For a full comparison with the original, see
   `docs/scales-research.md`.
 
 ### Changed
-* Published to npmjs.com from 0.11.0, with provenance, instead of GitHub
-  Packages. `npm install @tabsy-gr/chords-db` works with no token or
-  `.npmrc` setup. Versions up to 0.10.3 stay on GitHub Packages only.
 * All bouzouki voicings, tetrachordo (1,367) and trichordo (445), are signed
   off as verified by `geoioannid`. Each one passes the validator and a
   separate check of its notes against the chord formulas.

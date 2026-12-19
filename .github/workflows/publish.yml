@@ -2,8 +2,16 @@ name: Publish
 
 # Publishes @tabsy-gr/chords-db to npmjs.com on every push to master that
 # touches the package. If package.json holds a version that isn't published
-# yet (set by hand for a minor or major release), that version is published as
-# is; otherwise CI bumps the patch version, commits it back and tags it.
+# yet (set by hand), that version is published as is. Otherwise CI bumps the
+# version: patch by default, minor or major if the merged PR has the
+# release:minor or release:major label.
+#
+# Release notes are generated from the pull requests merged since the previous
+# tag (GitHub's generated notes: one line per PR with its author, plus a "New
+# Contributors" section), with a Contributors line added. They are prepended
+# to CHANGELOG.md, committed with the version bump (so they ship in the npm
+# tarball), and published as the GitHub release. PRs labelled skip-changelog
+# are left out (.github/release.yml).
 #
 # No recursion: the version commit is pushed with GITHUB_TOKEN, which does not
 # trigger workflows, and carries [skip ci] as well.
@@ -65,19 +73,89 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Bump the patch version unless this version is unpublished
+      - name: Choose the version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           VERSION="$(node -p "require('./package.json').version")"
           if npm view "@tabsy-gr/chords-db@${VERSION}" version >/dev/null 2>&1; then
-            npm version patch -m "chore(release): %s [skip ci]"
-          elif ! git rev-parse -q --verify "refs/tags/v${VERSION}" >/dev/null; then
-            # The tag can already exist when a previous run pushed it and then
-            # failed to publish.
-            git tag -a "v${VERSION}" -m "v${VERSION}" # annotated, so --follow-tags pushes it
+            LABELS="$(gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/pulls" --jq '.[].labels[].name' || true)"
+            BUMP=patch
+            if grep -qx 'release:major' <<<"$LABELS"; then BUMP=major
+            elif grep -qx 'release:minor' <<<"$LABELS"; then BUMP=minor
+            fi
+            npm version "$BUMP" --no-git-tag-version
+            VERSION="$(node -p "require('./package.json').version")"
           fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          # A previous run may have pushed the tag and then failed to publish.
+          if git rev-parse -q --verify "refs/tags/v${VERSION}" >/dev/null; then
+            echo "tagged=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Write release notes and CHANGELOG.md
+        if: steps.version.outputs.tagged != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          PREV="$(git describe --tags --abbrev=0 --match 'v[0-9]*' HEAD)"
+          gh api "repos/${GITHUB_REPOSITORY}/releases/generate-notes" \
+            -f tag_name="v${VERSION}" \
+            -f target_commitish="${GITHUB_SHA}" \
+            -f previous_tag_name="${PREV}" \
+            --jq .body > generated.md
+
+          # Everyone credited in a "by @login in" line, bots left out.
+          CONTRIBUTORS="$(grep -oE ' by @[A-Za-z0-9-]+(\[bot\])? in ' generated.md \
+            | sed -E 's/^ by (@[^ ]+) in $/\1/' | grep -v '\[bot\]$' | sort -fu \
+            | paste -sd, - | sed 's/,/, /g' || true)"
+
+          {
+            if grep -q '^\* ' generated.md; then
+              # Drop GitHub's own compare link and trailing blank lines.
+              grep -v '^\*\*Full Changelog\*\*' generated.md | sed -e :a -e '/^\n*$/{$d;N;ba' -e '}'
+            else
+              echo "No pull requests merged since ${PREV}."
+            fi
+            if [ -n "$CONTRIBUTORS" ]; then
+              printf '\n**Contributors:** %s\n' "$CONTRIBUTORS"
+            fi
+            printf '\n**Full Changelog**: https://github.com/%s/compare/%s...v%s\n' \
+              "$GITHUB_REPOSITORY" "$PREV" "$VERSION"
+          } > release-notes.md
+
+          # CHANGELOG.md: the new section goes above the newest one, with the
+          # notes' headings demoted one level.
+          {
+            printf '## %s (%s)\n\n' "$VERSION" "$(date -u +%F)"
+            sed -E 's/^## /### /' release-notes.md
+            printf '\n'
+          } > entry.md
+          awk 'FNR==NR { entry = entry $0 "\n"; next }
+               !done && /^## / { printf "%s", entry; done = 1 }
+               { print }' entry.md CHANGELOG.md > CHANGELOG.new
+          mv CHANGELOG.new CHANGELOG.md
+
+          git add package.json package-lock.json CHANGELOG.md
+          git commit -m "chore(release): ${VERSION} [skip ci]"
+          git tag -a "v${VERSION}" -m "v${VERSION}" # annotated, so --follow-tags pushes it
 
       - name: Push version commit + tag
         run: git push origin HEAD:refs/heads/master --follow-tags
 
       - name: Publish to npm
         run: npm publish
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if gh release view "v${VERSION}" >/dev/null 2>&1; then exit 0; fi
+          if [ -f release-notes.md ]; then
+            gh release create "v${VERSION}" --verify-tag --title "v${VERSION}" --notes-file release-notes.md
+          else
+            gh release create "v${VERSION}" --verify-tag --title "v${VERSION}" --generate-notes
+          fi

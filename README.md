@@ -357,12 +357,15 @@ npm run authors      # regenerate AUTHORS from git history
 ## Contributing
 
 Pull requests are welcome — this is an open-source library intended for
-anyone. Every PR is reviewed by a maintainer, and can additionally get a
-first pass from GitHub Copilot (requested manually from the PR's Reviewers
-menu); the process and the rules the reviewer enforces are in
-[docs/copilot-code-review.md](./docs/copilot-code-review.md), and the
-repository conventions it checks are in
-[.github/copilot-instructions.md](./.github/copilot-instructions.md).
+anyone. How to set up, the rules for data changes, and how releases work are
+in [CONTRIBUTING.md](./CONTRIBUTING.md).
+
+## Changelog
+
+Every release is listed in [CHANGELOG.md](./CHANGELOG.md), which also ships
+in the package, and on the
+[GitHub releases page](https://github.com/tabsy-gr/chords-db/releases), with
+the pull request and author of each change.
 
 ## Roadmap
 

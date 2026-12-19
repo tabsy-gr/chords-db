@@ -14,7 +14,8 @@
   "files": [
     "dist",
     "lib",
-    "schema"
+    "schema",
+    "CHANGELOG.md"
   ],
   "exports": {
     ".": {

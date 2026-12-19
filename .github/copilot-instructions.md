@@ -40,9 +40,14 @@ Tabsy.
   `test/qualities.test.ts` and `test/scales.test.ts`. New or changed data
   needs matching test coverage; a documented divergence from tonal is fine,
   a silent one is not.
-- Docs (`README.md`, `VERIFIERS.md`, `CHANGELOG.md`) are part of a data PR:
+- Docs (`README.md`, `VERIFIERS.md`) are part of a data PR:
   changes to the data format or additions to the library must update them in
   the same PR.
+- `CHANGELOG.md` is generated at release time from merged PR titles; PRs
+  don't edit it. The PR title is the changelog line, so flag a title that
+  doesn't say what changed for users. A PR that adds an instrument, an API
+  or a breaking change needs the `release:minor` label. See
+  `CONTRIBUTING.md`.
 
 ## Housekeeping
 
