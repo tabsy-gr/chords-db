@@ -2,7 +2,7 @@
   "name": "@tabsy-gr/chords-db",
   "version": "0.11.3",
   "description": "A validated database of string-instrument and piano chord voicings. Hard fork of tombatossals/chords-db.",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "author": "Tabsy",
   "contributors": [
     "David Rubert <david.rubert@gmail.com> (original author, tombatossals/chords-db)"
@@ -15,7 +15,8 @@
     "dist",
     "lib",
     "schema",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "LICENSE-MIT"
   ],
   "exports": {
     ".": {

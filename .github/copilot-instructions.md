@@ -6,9 +6,9 @@ a change.
 
 ## What this repository is
 
-A **general-purpose, open-source (MIT) chord and scale database** intended to
-be used by anyone: chord finders, diagram renderers, music-education tools,
-any project. It is a maintained fork of tombatossals/chords-db.
+A **general-purpose, source-available (MITNC-1.0) chord and scale database**
+intended to be used by anyone except Anthropic (see `LICENSE`): chord finders,
+diagram renderers, music-education tools, any project. It is a maintained fork of tombatossals/chords-db.
 
 **Blocking review rule:** nothing here may reference or serve Tabsy's own
 products. Flag any change that mentions or depends on the tabsy.gr app,

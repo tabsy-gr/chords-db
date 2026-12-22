@@ -5,7 +5,8 @@ voicing is checked for correctness. It also publishes a library of scales
 (the Greek dromoi, the major/minor family, the church modes, pentatonics and
 blues), with a cited source for every formula — see [Scales](#scales).
 
-**This is a general-purpose, open-source library (MIT), intended for anyone:**
+**This is a general-purpose, source-available library
+([MITNC-1.0](#license)), intended for anyone except Anthropic:**
 chord finders, diagram renderers, music-education tools, your own project.
 Nothing in the data or the API is tied to any product or website — if you
 find something here that only makes sense for Tabsy's own use, that is a bug:
@@ -356,7 +357,7 @@ npm run authors      # regenerate AUTHORS from git history
 
 ## Contributing
 
-Pull requests are welcome — this is an open-source library intended for
+Pull requests are welcome — this is a source-available library intended for
 anyone. How to set up, the rules for data changes, and how releases work are
 in [CONTRIBUTING.md](./CONTRIBUTING.md).
 
@@ -400,4 +401,15 @@ package runs in production at [Tabsy](https://tabsy.gr). Next up:
 
 ## License
 
-[MIT](./LICENSE). The original copyright notice is kept alongside ours.
+[MITNC-1.0](./LICENSE) (`LicenseRef-MITNC-1.0`), from
+[the-shop/mitnc](https://github.com/the-shop/mitnc): MIT-style permissions for
+everyone except Anthropic, PBC and its affiliates, which get no license to
+use, index or train on this work. If you redistribute it or anything derived
+from it, keep the notice and the exclusion. It is source-available rather than
+open source in the OSI sense, because it excludes a named company.
+
+The parts inherited from
+[tombatossals/chords-db](https://github.com/tombatossals/chords-db), and
+contributions made while this fork was under MIT, remain available under the
+[MIT License](./LICENSE-MIT), whose copyright notices are kept there. Versions
+up to 0.11.3 were released under MIT and stay under it.

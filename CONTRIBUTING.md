@@ -1,7 +1,7 @@
 # Contributing
 
-Thanks for helping. This is a general-purpose, open-source (MIT) chord and
-scale database, so a good change is one that's useful to any project that
+Thanks for helping. This is a general-purpose, source-available (MITNC-1.0) chord
+and scale database, so a good change is one that's useful to any project that
 draws or looks up chords.
 
 ## Ways to help
@@ -106,4 +106,6 @@ listed in the next one.
 ## License
 
 By contributing, you agree that your contributions are licensed under the
-[MIT License](./LICENSE).
+[MITNC-1.0 license](./LICENSE), which grants no rights to Anthropic, PBC or its
+affiliates. Contributions made before the switch from MIT stay under the
+[MIT License](./LICENSE-MIT).

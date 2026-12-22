@@ -17,7 +17,7 @@ housekeeping issues in minutes instead of days.
 
 - `.github/copilot-instructions.md` tells the reviewer what this repository
   is and which rules to enforce (cited sources, generated files, permanent
-  voicing ids, the open-source scope rule). Copilot reads it from the pull
+  voicing ids, the general-purpose scope rule). Copilot reads it from the pull
   request's head branch, so changes to it can be tested in the same PR that
   changes it.
 - `.github/workflows/copilot-setup-steps.yml` prepares the environment
