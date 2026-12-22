@@ -11,6 +11,19 @@ list of contributors. The same notes are on the
 [GitHub releases page](https://github.com/tabsy-gr/chords-db/releases). See
 [CONTRIBUTING.md](./CONTRIBUTING.md#changelog-and-credit).
 
+## 0.12.0 (2026-12-22)
+
+<!-- Release notes generated using configuration in .github/release.yml at e1746d49c119ef6852f4c4421a9e7058c10c3dcf -->
+
+### What's Changed
+* chore: store text files with LF line endings by @geoioannid in https://github.com/tabsy-gr/chords-db/pull/36
+* ci: push release commits with a GitHub App token; add CODEOWNERS by @geoioannid in https://github.com/tabsy-gr/chords-db/pull/37
+* chore(license): switch from MIT to MITNC-1.0 by @geoioannid in https://github.com/tabsy-gr/chords-db/pull/38
+
+**Contributors:** @geoioannid
+
+**Full Changelog**: https://github.com/tabsy-gr/chords-db/compare/v0.11.3...v0.12.0
+
 ## 0.11.3 (2026-12-19)
 
 <!-- Release notes generated using configuration in .github/release.yml at 3b9446f23e3ec64564a8a35dce8505eed6adce68 -->

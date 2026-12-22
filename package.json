@@ -1,6 +1,6 @@
 {
   "name": "@tabsy-gr/chords-db",
-  "version": "0.11.3",
+  "version": "0.12.0",
   "description": "A validated database of string-instrument and piano chord voicings. Hard fork of tombatossals/chords-db.",
   "license": "SEE LICENSE IN LICENSE",
   "author": "Tabsy",
